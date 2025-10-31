@@ -1,0 +1,64 @@
+{
+  "name": "modellab-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "main": "electron/main.js",
+  "description": "ModelLab electron + Vite frontend",
+  "repository": "https://github.com/Killerman10p/M.C.A.R.E.S",
+  "build": {
+    "appId": "com.modellab.app",
+    "productName": "ModelLab",
+    "icon": "build/icons/icon",
+    "files": [
+      "dist/**/*",
+      {
+        "from": "../electron",
+        "to": "electron"
+      }
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icons/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icons/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icons/icon.png"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "electron .",
+    "electron:build": "vite build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.14.1",
+    "zustand": "^4.4.0",
+    "three": "^0.156.0",
+    "fabric": "^5.3.0",
+    "recharts": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.28",
+    "@types/react-dom": "^18.2.11",
+    "typescript": "^5.5.2",
+    "vite": "^5.2.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "tailwindcss": "^3.4.7",
+    "postcss": "^8.4.27",
+    "autoprefixer": "^10.4.14"
+  ,
+    "electron": "^26.2.0",
+    "electron-builder": "^24.6.0"
+  }
+}
